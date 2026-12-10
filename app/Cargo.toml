@@ -11,13 +11,13 @@ categories = ["algorithms", "cryptography", "no-std", "security"]
 keywords = ["hash", "digest", "sponge", "crypto", "aes"]
 
 [dependencies]
-anstream = { version = "1.0.0", default-features = false, features = ["auto", "wincon"] }
+anstream = { version = "1.0.1", default-features = false, features = ["auto", "wincon"] }
 build-time-macros = { version = "1.0.0", default-features = false }
 cfg-if = { version = "1.0.5", default-features = false }
-clap = { version = "4.6.9", default-features = true, features = ["derive"] }
+clap = { version = "4.6.10", default-features = true, features = ["derive"] }
 const_format = { version = "0.2.37", default-features = false }
 crossbeam-channel = { version = "0.5.17", default-features = false, features = ["std"] }
-ctrlc = { version = "3.5.3", default-features = false }
+ctrlc = { version = "3.5.4", default-features = false }
 hex = { version = "0.4.3", default-features = true }
 hex-literal = { version = "1.1.0", default-features = false }
 imbl = { version = "7.0.2", default-features = false }
@@ -47,7 +47,7 @@ regex = { version = "1.13.2", default-features = false, features = ["unicode"] }
 libc = { version = "0.2.191", default-features = false }
 
 [target.'cfg(windows)'.dependencies]
-windows-sys = { version = "0.61.2", default-features = false, features = ["Win32_Storage_FileSystem"] }
+windows-sys = { version = "0.101.0", default-features = false, features = ["Win32_Storage_FileSystem"] }
 
 [target.'cfg(windows)'.build-dependencies]
 winres = { version = "0.1.12", default-features = false }
