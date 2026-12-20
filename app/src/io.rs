@@ -5,7 +5,7 @@
 use anstream::AutoStream;
 use std::{
     fs::File,
-    io::{stderr, stdin, stdout, Read, Result as IoResult, StderrLock, StdinLock, StdoutLock, Write},
+    io::{Read, Result as IoResult, StderrLock, StdinLock, StdoutLock, Write, stderr, stdin, stdout},
     path::Path,
     sync::{Mutex, MutexGuard},
 };

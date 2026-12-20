@@ -13,7 +13,7 @@ use crate::{
     arguments::Args,
     common::{Flag, MAX_SNAIL_LEVEL},
     io::DataSource,
-    os::{is_pipe, IO_READ_BUFFER_SIZE},
+    os::{IO_READ_BUFFER_SIZE, is_pipe},
 };
 
 // ---------------------------------------------------------------------------
@@ -60,11 +60,7 @@ enum ReadBuffer {
 
 impl ReadBuffer {
     const fn new(large: bool) -> Self {
-        if large {
-            Self::Large(AlignedBuffer::uninit())
-        } else {
-            Self::Small(AlignedBuffer::uninit())
-        }
+        if large { Self::Large(AlignedBuffer::uninit()) } else { Self::Small(AlignedBuffer::uninit()) }
     }
 }
 

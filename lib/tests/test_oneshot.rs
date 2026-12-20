@@ -4,7 +4,7 @@
 
 include!("include/utils.rs");
 
-use sponge_hash_aes256::{compute, compute_to_slice, DEFAULT_DIGEST_SIZE};
+use sponge_hash_aes256::{DEFAULT_DIGEST_SIZE, compute, compute_to_slice};
 
 // ---------------------------------------------------------------------------
 // Test functions

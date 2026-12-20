@@ -4,7 +4,7 @@
 
 use hex::encode_to_slice;
 use rolling_median::Median;
-use sponge_hash_aes256::{compute as compute_hash, DEFAULT_DIGEST_SIZE};
+use sponge_hash_aes256::{DEFAULT_DIGEST_SIZE, compute as compute_hash};
 use std::{
     borrow::Cow,
     collections::HashSet,

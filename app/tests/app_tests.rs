@@ -127,7 +127,7 @@ static REGEX_ZERO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([0-9a-fA-F]+
 static REGEX_PLAIN_ZERO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([0-9a-fA-F]+)\x00").unwrap());
 static REGEX_CHECK: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^([\x20-\x7E]+):\s(\w+)$").unwrap());
 static REGEX_CHECK_ZERO: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"([\x20-\x7E]+):\s(\w+)\x00").unwrap());
-static REGEX_VERSION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^sponge256sum\s+v(\d+\.\d+\.\d+)[\s$]").unwrap());
+static REGEX_VERSION: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^sponge256sum\s+v(\d+\.\d+\.\d+)(-beta\.\d+)?[\s$]").unwrap());
 static REGEX_HELP: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^Usage:\s+sponge256sum(\.exe)?[\s$]").unwrap());
 static REGEX_SELFTEST: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"(?m)^Successful.").unwrap());
 static REGEX_UNKNOWN: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"error: unexpected argument '([^']+)' found"#).unwrap());
@@ -340,11 +340,7 @@ fn do_test_dir(expected_map: &HashMap<&str, &str>, recursive: Option<bool>, mult
     let output = run_binary(parameters.as_slice(), true, false);
 
     let matches = if force_null {
-        if force_plain {
-            REGEX_PLAIN_ZERO.captures_iter(&output)
-        } else {
-            REGEX_ZERO.captures_iter(&output)
-        }
+        if force_plain { REGEX_PLAIN_ZERO.captures_iter(&output) } else { REGEX_ZERO.captures_iter(&output) }
     } else if force_plain {
         REGEX_PLAIN.captures_iter(&output)
     } else {
@@ -1685,7 +1681,8 @@ fn test_invalid_env_3b() {
 fn test_version() {
     let output = run_binary([OsStr::new("--version")], true, false);
     let caps = REGEX_VERSION.captures(&output).expect("Regex did not match!");
-    assert_eq!(caps.get(1).unwrap().as_str(), env!("CARGO_PKG_VERSION"));
+    let version = caps.iter().skip(1).flatten().map(|m| m.as_str()).collect::<String>();
+    assert_eq!(version, env!("CARGO_PKG_VERSION"));
 }
 
 #[test]

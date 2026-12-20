@@ -175,7 +175,7 @@
 //!
 //! ## Platform support
 //!
-//! This crate uses Rust edition 2021, and requires `rustc` version 1.89.0 or newer.
+//! This crate uses Rust edition 2021, and requires `rustc` version 1.90.0 or newer.
 //!
 //! The following targets are officially supported, other platforms may function but are **not** guaranteed:
 //!
@@ -213,13 +213,13 @@ mod verify;
 use num::Integer;
 use sponge_hash_aes256::DEFAULT_DIGEST_SIZE;
 use std::{
-    process::{abort, ExitCode},
+    process::{ExitCode, abort},
     thread,
     time::Duration,
 };
 
 use crate::{
-    arguments::{parse_command_line, Args},
+    arguments::{Args, parse_command_line},
     common::{Aborted, ExitStatus, Flag},
     common::{MAX_DIGEST_SIZE, MAX_SNAIL_LEVEL},
     environment::Env,

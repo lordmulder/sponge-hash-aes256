@@ -29,7 +29,7 @@
 //!
 //! ## Rust support
 //!
-//! This crate uses Rust edition 2021, and requires `rustc` version 1.89.0 or newer.
+//! This crate uses Rust edition 2021, and requires `rustc` version 1.90.0 or newer.
 //!
 //! ## License
 //!
@@ -47,5 +47,5 @@
 mod sponge_hash;
 mod utilities;
 
-pub use sponge_hash::{compute, compute_to_slice, SpongeHash256, DEFAULT_DIGEST_SIZE, DEFAULT_PERMUTE_ROUNDS};
+pub use sponge_hash::{DEFAULT_DIGEST_SIZE, DEFAULT_PERMUTE_ROUNDS, SpongeHash256, compute, compute_to_slice};
 pub use utilities::version;

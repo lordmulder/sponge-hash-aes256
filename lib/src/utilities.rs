@@ -3,8 +3,8 @@
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
 use aes::{
-    cipher::{BlockCipherEncrypt, Key, KeyInit},
     Aes256Enc,
+    cipher::{BlockCipherEncrypt, Key, KeyInit},
 };
 use core::{
     mem::MaybeUninit,

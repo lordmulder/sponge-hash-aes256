@@ -4,8 +4,8 @@
 
 use hex_literal::hex;
 use rand_pcg::{
-    rand_core::{Rng, SeedableRng},
     Pcg64,
+    rand_core::{Rng, SeedableRng},
 };
 use std::{
     collections::HashSet,

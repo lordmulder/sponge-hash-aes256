@@ -2,7 +2,7 @@
 // sponge256sum
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
-use crossbeam_channel::{bounded, Receiver, Sender};
+use crossbeam_channel::{Receiver, Sender, bounded};
 use hex::decode_to_slice;
 use num::Integer;
 use std::{
@@ -16,13 +16,13 @@ use tinyvec::TinyVec;
 
 use crate::{
     arguments::Args,
-    common::{get_capacity, increment, Aborted, Digest, ExitStatus, Flag, MAX_DIGEST_SIZE},
-    digest::{compute_digest, digest_equal, Error as DigestError},
+    common::{Aborted, Digest, ExitStatus, Flag, MAX_DIGEST_SIZE, get_capacity, increment},
+    digest::{Error as DigestError, compute_digest, digest_equal},
     environment::Env,
     io::{DataSource, Error as IoError, OutStream},
     os::STDIN_NAME,
     print_error, print_warn,
-    thread_pool::{detect_thread_count, Cancelled, TaskResult, ThreadPool},
+    thread_pool::{Cancelled, TaskResult, ThreadPool, detect_thread_count},
 };
 
 type Count = NonZeroUsize;
@@ -433,9 +433,5 @@ pub fn verify_files(output: &mut OutStream, args: &'static Args, env: &Env, halt
         return Err(Aborted);
     }
 
-    if thread_count > Count::MIN {
-        verify_mt(output, thread_count, args, halt)
-    } else {
-        verify_st(output, args, halt)
-    }
+    if thread_count > Count::MIN { verify_mt(output, thread_count, args, halt) } else { verify_st(output, args, halt) }
 }

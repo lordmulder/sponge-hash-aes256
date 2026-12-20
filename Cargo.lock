@@ -694,7 +694,7 @@ dependencies = [
 
 [[package]]
 name = "sponge-hash-aes256"
-version = "1.10.9"
+version = "1.10.10-beta.1"
 dependencies = [
  "aes",
  "hex",
@@ -709,7 +709,7 @@ dependencies = [
 
 [[package]]
 name = "sponge256sum"
-version = "1.10.9"
+version = "1.10.10-beta.1"
 dependencies = [
  "anstream",
  "build-time-macros",

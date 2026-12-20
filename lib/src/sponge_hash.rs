@@ -2,7 +2,7 @@
 // SpongeHash-AES256
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
-use crate::utilities::{length, Aes256Crypto, BlockType, BLOCK_SIZE};
+use crate::utilities::{Aes256Crypto, BLOCK_SIZE, BlockType, length};
 use core::ops::Range;
 
 /// Default digest size, in bytes
@@ -219,6 +219,7 @@ impl<const R: usize> SpongeHash256<R> {
     ///
     /// The caller **must** ensure that *all* byte addresses in the range from `source.start` up to but excluding `source.end` are valid!
     #[inline]
+    #[allow(unsafe_op_in_unsafe_fn)]
     pub unsafe fn update_range(&mut self, source: Range<*const u8>) {
         let mut source_next = source.start;
         let mut scratch_buffer = Scratch::default();

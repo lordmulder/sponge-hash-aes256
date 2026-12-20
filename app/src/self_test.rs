@@ -5,11 +5,11 @@
 use cfg_if::cfg_if;
 use hex_literal::hex;
 use rand_pcg::{
-    rand_core::{Rng, SeedableRng},
     Pcg64Mcg,
+    rand_core::{Rng, SeedableRng},
 };
 use rolling_median::Median;
-use sponge_hash_aes256::{SpongeHash256, DEFAULT_DIGEST_SIZE};
+use sponge_hash_aes256::{DEFAULT_DIGEST_SIZE, SpongeHash256};
 use std::{
     io::{Error as IoError, Write},
     num::NonZeroUsize,

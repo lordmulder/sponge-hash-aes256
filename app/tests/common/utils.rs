@@ -20,7 +20,7 @@ use std::{thread, time::Duration};
 
 #[cfg(unix)]
 use nix::{
-    sys::signal::{kill, Signal},
+    sys::signal::{Signal, kill},
     unistd::Pid,
 };
 
@@ -196,14 +196,14 @@ pub fn decode_digest(digest_hex: &str) -> Option<TinyVec<[u8; DEFAULT_DIGEST_SIZ
 }
 
 pub fn digest_eq(hexstr_1: &str, hexstr_2: &str) -> bool {
-    if let (Some(digest_1), Some(digest_2)) = (decode_digest(hexstr_1), decode_digest(hexstr_2)) {
-        if digest_1.len() == digest_2.len() {
-            let mut diff_mask = 0u8;
-            for (byte_1, byte_2) in digest_1.iter().zip(digest_2.iter()) {
-                diff_mask |= byte_1 ^ byte_2;
-            }
-            return diff_mask == 0u8;
+    if let (Some(digest_1), Some(digest_2)) = (decode_digest(hexstr_1), decode_digest(hexstr_2))
+        && digest_1.len() == digest_2.len()
+    {
+        let mut diff_mask = 0u8;
+        for (byte_1, byte_2) in digest_1.iter().zip(digest_2.iter()) {
+            diff_mask |= byte_1 ^ byte_2;
         }
+        return diff_mask == 0u8;
     }
 
     false /* mismatch! */

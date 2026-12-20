@@ -2,9 +2,9 @@
 // sponge256sum
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
-use crossbeam_channel::{bounded, Receiver, Sender};
+use crossbeam_channel::{Receiver, Sender, bounded};
 use hex::encode_to_slice;
-use imbl::{ordset, OrdSet as ImmutableSet};
+use imbl::{OrdSet as ImmutableSet, ordset};
 use sponge_hash_aes256::DEFAULT_DIGEST_SIZE;
 use std::{
     borrow::Cow,
@@ -21,13 +21,13 @@ use tinyvec::TinyVec;
 
 use crate::{
     arguments::Args,
-    common::{get_capacity, increment, Aborted, Digest, ExitStatus, Flag},
-    digest::{compute_digest, Error as DigestError},
+    common::{Aborted, Digest, ExitStatus, Flag, get_capacity, increment},
+    digest::{Error as DigestError, compute_digest},
     environment::Env,
     io::{DataSource, Error as IoError, OutStream},
-    os::{file_id, DevId, FileId, STDIN_NAME},
+    os::{DevId, FileId, STDIN_NAME, file_id},
     print_error, print_warn,
-    thread_pool::{detect_thread_count, Cancelled, TaskResult, ThreadPool},
+    thread_pool::{Cancelled, TaskResult, ThreadPool, detect_thread_count},
 };
 
 type FsId = Option<DevId>;
@@ -85,11 +85,7 @@ fn append(visited: &'_ IdSet, file_id: Option<FileId>) -> Cow<'_, IdSet> {
 /// Get the path from the given `DirEntry` instance
 #[inline]
 fn path(dir_entry: &DirEntry, fname_only: bool) -> PathBuf {
-    if fname_only {
-        dir_entry.file_name().into()
-    } else {
-        dir_entry.path()
-    }
+    if fname_only { dir_entry.file_name().into() } else { dir_entry.path() }
 }
 
 /// Check if the computation has been cancelled

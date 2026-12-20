@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Github workflow (CI): Updated Rust toolchain to version 1.100.0 (2026-11-17).
+- Github workflow (CI): Updated Rust toolchain to version 1.100.1 (2026-11-17).
 - Updated `aes` dependency from version 0.9.3 to 0.9.4 (2026-11-02).
 - Updated `zeroize` dependency from version 1.9.0 to 1.9.2 (2026-11-17).
 - Updated `clap` dependency from version 4.6.7 to 4.6.9 (2026-11-20).

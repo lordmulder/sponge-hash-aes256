@@ -3,7 +3,7 @@
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
 use rolling_median::Median;
-use sponge_hash_aes256::{SpongeHash256, DEFAULT_DIGEST_SIZE};
+use sponge_hash_aes256::{DEFAULT_DIGEST_SIZE, SpongeHash256};
 use std::{hint::black_box, time::Instant};
 
 // ---------------------------------------------------------------------------

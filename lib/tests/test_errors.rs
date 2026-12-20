@@ -2,7 +2,7 @@
 // SpongeHash-AES256
 // Copyright (C) 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>
 
-use sponge_hash_aes256::{SpongeHash256, DEFAULT_PERMUTE_ROUNDS};
+use sponge_hash_aes256::{DEFAULT_PERMUTE_ROUNDS, SpongeHash256};
 use std::hint::black_box;
 
 #[should_panic(expected = "Info length exceeds the allowable maximum!")]

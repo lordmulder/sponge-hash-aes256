@@ -125,11 +125,7 @@ pub fn increment<T: SaturatingAdd + From<u8>>(counter: &mut T) {
 #[inline]
 pub fn get_capacity(thread_count: &NonZeroUsize) -> usize {
     let capacity = thread_count.get().saturating_mul(2usize).saturating_add(1usize);
-    if capacity > isize::MAX as usize {
-        capacity
-    } else {
-        capacity.next_power_of_two()
-    }
+    if capacity > isize::MAX as usize { capacity } else { capacity.next_power_of_two() }
 }
 
 // ---------------------------------------------------------------------------

@@ -7,7 +7,7 @@ use std::{
     any::Any,
     iter::repeat_n,
     num::NonZeroUsize,
-    thread::{self, available_parallelism, JoinHandle},
+    thread::{self, JoinHandle, available_parallelism},
 };
 
 use crate::{arguments::Args, environment::Env};
@@ -90,11 +90,7 @@ impl ThreadPool {
             }
         }
 
-        if cancelled {
-            Ok(Err(Cancelled))
-        } else {
-            Ok(Ok(()))
-        }
+        if cancelled { Ok(Err(Cancelled)) } else { Ok(Ok(())) }
     }
 }
 

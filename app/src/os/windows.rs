@@ -8,7 +8,7 @@ use std::{
     path::Path,
     sync::LazyLock,
 };
-use windows_sys::Win32::Storage::FileSystem::{GetFileType, FILE_TYPE_PIPE};
+use windows_sys::Win32::Storage::FileSystem::{FILE_TYPE_PIPE, GetFileType};
 
 use crate::io::DataSource;
 

@@ -4,8 +4,8 @@
 
 use hex_literal::hex;
 use rand_pcg::{
-    rand_core::{Rng, SeedableRng},
     Pcg64Dxsm,
+    rand_core::{Rng, SeedableRng},
 };
 use regex::Regex;
 use rolling_median::Median;
@@ -13,7 +13,7 @@ use std::{
     collections::BTreeSet,
     env::temp_dir,
     ffi::OsStr,
-    fs::{create_dir, remove_dir_all, OpenOptions},
+    fs::{OpenOptions, create_dir, remove_dir_all},
     io::{Error, Write},
     path::{Path, PathBuf},
     process::{Command, Stdio},

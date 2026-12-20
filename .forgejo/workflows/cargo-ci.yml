@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: codeberg-medium
     container:
-      image: cimg/rust:1.100.0-node
+      image: cimg/rust:1.100.1-node
     steps:
       - name: Checkout
         uses: https://data.forgejo.org/actions/checkout@v7
