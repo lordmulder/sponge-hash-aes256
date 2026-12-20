@@ -264,9 +264,9 @@ jobs:
       - uses: cross-platform-actions/action@v1
         with:
           operating_system: freebsd
-          version: '15.1'
+          version: '15.2'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-freebsd-builder/releases/download/v19/freebsd-15.1-x86-64.qcow2'
+          image_url: 'https://github.com/lordmulder/cross-platform-actions-freebsd-builder/releases/download/v20/freebsd-15.2-x86-64.qcow2'
       - run: |
           git config --global --add safe.directory '*'
           . /opt/rust/cargo/env
