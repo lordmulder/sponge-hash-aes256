@@ -30,13 +30,13 @@ impl BlockType {
     /// Create a new block that is initialized entirely from the given `INIT_VALUE`
     #[inline(always)]
     pub const fn new<const INIT_VALUE: u8>() -> Self {
-        Self(u8x16::new([INIT_VALUE; BLOCK_SIZE]))
+        Self(u8x16::from_array([INIT_VALUE; BLOCK_SIZE]))
     }
 
     /// Create a new block that is initialized from the given array
     #[cfg(test)]
     pub const fn from_array(value: [u8; BLOCK_SIZE]) -> Self {
-        Self(u8x16::new(value))
+        Self(u8x16::from_array(value))
     }
 
     /// Create a new block that is initialized to "zero" bytes
@@ -63,7 +63,7 @@ impl BlockType {
     #[inline(always)]
     pub fn xor_with_u8_ptr(&mut self, raw_data: *const u8) {
         unsafe {
-            self.0 ^= u8x16::new(*raw_data.cast::<[u8; BLOCK_SIZE]>());
+            self.0 ^= u8x16::from_array(*raw_data.cast::<[u8; BLOCK_SIZE]>());
         }
     }
 
