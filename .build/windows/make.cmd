@@ -141,11 +141,19 @@ set PKG_VERSION=
 set PKG_REGUUID=
 
 for /F "usebackq tokens=1,* delims=@" %%a in (`cargo pkgid --package sponge256sum`) do (
-	set "PKG_VERSION=%%~b"
+	if not "%%~b"=="" (
+		for /F "tokens=1 delims=+-" %%i in ("%%~b") do (
+			if not "%%~i"=="" (
+				set "PKG_VERSION=%%~i"
+			)
+		)
+	)
 )
 
-for /f "usebackq" %%i in (`make_guid.exe`) do (
-	set "PKG_REGUUID=%%~i"
+for /F "usebackq" %%i in (`make_guid.exe`) do (
+	if not "%%~i"=="" (
+		set "PKG_REGUUID=%%~i"
+	)
 )
 
 if "%PKG_VERSION%" == "" goto:error
@@ -247,11 +255,15 @@ REM Create info
 REM --------------------------------------------------------------------------
 
 for /F "usebackq tokens=*" %%i in (`git describe --long --tags --always --dirty`) do (
-	> "out\target\release\BUILD_INFO.txt" echo Revision: %%i
+	if not "%%~i"=="" (
+		> "out\target\release\BUILD_INFO.txt" echo Revision: %%i
+	)
 )
 
 for /F "usebackq tokens=*" %%i in (`cmd /c ver`) do (
-	>> "out\target\release\BUILD_INFO.txt" echo Platform: %%i
+	if not "%%~i"=="" (
+		>> "out\target\release\BUILD_INFO.txt" echo Platform: %%i
+	)
 )
 
 >> "out\target\release\BUILD_INFO.txt" echo Built at: %DATE% %TIME%

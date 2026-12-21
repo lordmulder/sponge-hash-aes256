@@ -16,12 +16,12 @@ ifneq (,$(shell git status --porcelain))
 $(error Git: Uncommitted changes detected. Cowardly refusing to build!)
 endif
 
-VERS_APP := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../app/Cargo.toml))
-VERS_LIB := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../lib/Cargo.toml))
-ifeq ($(and $(VERS_APP),$(VERS_LIB)),)
+VERS_CHECK_APP := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../app/Cargo.toml))
+VERS_CHECK_LIB := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../lib/Cargo.toml))
+ifeq (,$(and $(VERS_CHECK_APP),$(VERS_CHECK_LIB)))
 $(error Error: Inconsistent version specification detected!)
 endif
-ifneq ($(VERS_APP),$(VERS_LIB))
+ifneq ($(VERS_CHECK_APP),$(VERS_CHECK_LIB))
 $(error Error: Inconsistent version specification detected!)
 endif
 
@@ -86,7 +86,7 @@ doc:
 	RUSTFLAGS=-Dwarnings cargo doc --no-deps --package sponge256sum --package sponge-hash-aes256
 	cp -rf $${CARGO_TARGET_DIR}/doc out/target/release/
 	sed '/shields.io/d;/codecov.io/d' ../../README.md | pandoc --standalone --embed-resources --resource-path=../.. -t html5 -M title="sponge256sum - README" -V maxwidth=48em -o out/target/release/README.html
-	RUSTFLAGS=-Dwarnings cargo pkgid --package sponge256sum | grep -Eo '[^@]+$$' | sed 's/^[[:space:]]*//;s/[[:space:]]*$$//' > out/target/.PKG_VERSION
+	RUSTFLAGS=-Dwarnings cargo pkgid --package sponge256sum | grep -Eo '[^@]+$$' | sed 's/^[[:space:]]*//;s/[-+].*$$//;s/[[:space:]]*$$//' > out/target/.PKG_VERSION
 	printf '%s\n\n' "$$(RUSTFLAGS=-Dwarnings cargo --version --verbose)" > out/target/.RUSTC_VERSION
 	printf '%s\n' "$$(RUSTFLAGS=-Dwarnings cargo rustc --manifest-path ../common/blank-project/Cargo.toml -- --version --verbose)" >> out/target/.RUSTC_VERSION
 	rm -rf $${CARGO_TARGET_DIR}
