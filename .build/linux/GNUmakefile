@@ -13,7 +13,16 @@ $(error Error: This script is supposed to run on the 'x86_64' architecture!)
 endif
 
 ifneq (,$(shell git status --porcelain))
-$(error Git: Uncommitted changes detected. Cowardly refusing to create an empty archive!)
+$(error Git: Uncommitted changes detected. Cowardly refusing to build!)
+endif
+
+VERS_APP := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../app/Cargo.toml))
+VERS_LIB := $(strip $(shell grep -Pom1 '^version\s*=\s*"\K[^"]+' ../../lib/Cargo.toml))
+ifeq ($(and $(VERS_APP),$(VERS_LIB)),)
+$(error Error: Inconsistent version specification detected!)
+endif
+ifneq ($(VERS_APP),$(VERS_LIB))
+$(error Error: Inconsistent version specification detected!)
 endif
 
 unexport RUSTFLAGS
