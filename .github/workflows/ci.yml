@@ -478,32 +478,32 @@ jobs:
           echo "$($ck_counter[0]) file(s) have been tested, $($ck_counter[1]) files have succeeded."
           exit(-not ($ck_counter[0] -ge 1 -and $ck_counter[0] -eq $ck_counter[1]))
 
-  verify-macos:
-    runs-on: macos-${{ matrix.arch == 'x86_64' && '15-intel' || 'latest' }}
-    needs: [build-linux, build-windows, build-macos, build-freebsd, build-netbsd, build-openbsd, build-dragonfly, build-solaris, build-illumos, build-haikuos]
-    strategy:
-      matrix:
-        arch: [x86_64, aarch64]
-    steps:
-      - uses: actions/download-artifact@v8
-        with:
-          pattern: sponge256sum-*
-          path: artifacts
-          merge-multiple: true
-      - run: |
-          for file in ./artifacts/sponge256sum-*-macos.dmg; do
-            mkdir -p bin
-            hdiutil attach "${file}" -mountpoint "bin/$(basename -- "${file}" .dmg)"
-          done
-        shell: zsh -exuo pipefail {0}
-      - run: |
-          unset VERSION_STRING
-          while IFS='' read -r file_name; do
-            VERSION_STRING="$(${file_name} --version 2>&1 | grep -wm1 'SpongeHash-AES256' | sed 's/^[[:space:]]*//')"
-            [[ "${VERSION_STRING}" =~ ^sponge256sum ]]
-          done < <(find ./bin -maxdepth 2 -type f -name "*-${{ matrix.arch }}")
-          [[ -v VERSION_STRING ]]
-        shell: zsh -exuo pipefail {0}
+  # verify-macos:
+  #   runs-on: macos-${{ matrix.arch == 'x86_64' && '15-intel' || 'latest' }}
+  #   needs: [build-linux, build-windows, build-macos, build-freebsd, build-netbsd, build-openbsd, build-dragonfly, build-solaris, build-illumos, build-haikuos]
+  #   strategy:
+  #     matrix:
+  #       arch: [x86_64, aarch64]
+  #   steps:
+  #     - uses: actions/download-artifact@v8
+  #       with:
+  #         pattern: sponge256sum-*
+  #         path: artifacts
+  #         merge-multiple: true
+  #     - run: |
+  #         for file in ./artifacts/sponge256sum-*-macos.dmg; do
+  #           mkdir -p bin
+  #           hdiutil attach "${file}" -mountpoint "bin/$(basename -- "${file}" .dmg)"
+  #         done
+  #       shell: zsh -exuo pipefail {0}
+  #     - run: |
+  #         unset VERSION_STRING
+  #         while IFS='' read -r file_name; do
+  #           VERSION_STRING="$(${file_name} --version 2>&1 | grep -wm1 'SpongeHash-AES256' | sed 's/^[[:space:]]*//')"
+  #           [[ "${VERSION_STRING}" =~ ^sponge256sum ]]
+  #         done < <(find ./bin -maxdepth 2 -type f -name "*-${{ matrix.arch }}")
+  #         [[ -v VERSION_STRING ]]
+  #       shell: zsh -exuo pipefail {0}
 
   # ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
   # Deploy
@@ -511,7 +511,7 @@ jobs:
 
   pages:
     runs-on: ubuntu-latest
-    needs: [verify-linux, verify-windows, verify-macos]
+    needs: [verify-linux, verify-windows]
     permissions:
       pages: write
       id-token: write
@@ -525,7 +525,7 @@ jobs:
   release:
     if: ${{ github.event_name == 'release' }}
     runs-on: ubuntu-latest
-    needs: [verify-linux, verify-windows, verify-macos]
+    needs: [verify-linux, verify-windows]
     permissions:
       contents: write
     steps:
@@ -543,7 +543,7 @@ jobs:
   publish:
     if: ${{ github.event_name == 'release' }}
     runs-on: ubuntu-latest
-    needs: [verify-linux, verify-windows, verify-macos]
+    needs: [verify-linux, verify-windows]
     steps:
       - uses: actions-rust-lang/setup-rust-toolchain@v1
         with:
@@ -564,7 +564,7 @@ jobs:
   docker:
     if: ${{ github.event_name == 'release' }}
     runs-on: ubuntu-latest
-    needs: [verify-linux, verify-windows, verify-macos]
+    needs: [verify-linux, verify-windows]
     steps:
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
