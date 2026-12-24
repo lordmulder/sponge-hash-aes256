@@ -7,7 +7,7 @@ repository = "https://github.com/lordmulder/sponge-hash-aes256/"
 readme = "../README-cargo.md"
 edition = "2024"
 rust-version = "1.90"
-version = "1.10.10-beta.2"
+version = "1.10.10-beta.3"
 categories = ["algorithms", "cryptography", "no-std", "security"]
 keywords = ["hash", "digest", "sponge", "crypto", "aes"]
 
@@ -31,7 +31,7 @@ tinyvec = { version = "1.13.3", default-features = false, features = ["alloc"] }
 wild = { version = "2.2.1", default-features = false }
 
 # Optional dependencies
-mimalloc = { version = "0.1.52", default-features = false, optional = true }
+mimalloc = { version = "3.7.3", default-features = false, optional = true }
 simple_logger = { version = "5.2.0", default-features = false, optional = true }
 
 [features]
