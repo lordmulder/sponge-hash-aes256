@@ -266,7 +266,7 @@ jobs:
           operating_system: freebsd
           version: '15.2'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-freebsd-builder/releases/download/v20/freebsd-15.2-x86-64.qcow2'
+          image_url: 'https://github.com/lordmulder/cross-platform-actions-freebsd-builder/releases/download/v21/freebsd-15.2-x86-64.tar.zst'
       - run: |
           git config --global --add safe.directory '*'
           . /opt/rust/cargo/env
@@ -290,7 +290,7 @@ jobs:
           operating_system: netbsd
           version: '11.1'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-netbsd-builder/releases/download/v20/netbsd-11.1-x86-64.tar.zst'
+          image_url: 'https://github.com/lordmulder/cross-platform-actions-netbsd-builder/releases/download/v21/netbsd-11.1-x86-64.tar.zst'
       - run: |
           git config --global --add safe.directory '*'
           . /opt/rust/cargo/env
