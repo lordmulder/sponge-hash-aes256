@@ -61,7 +61,7 @@ Comments = "SPDX-License-Identifier: 0BSD"
 CompanyName = "LoRd_MuldeR <mulder2@gmx.de>"
 FileDescription = "SpongeHash-AES256 command-line application"
 InternalName = "sponge256sum"
-LegalCopyright = "Copyright © 2025-2026 by LoRd_MuldeR <mulder2@gmx.de>"
+LegalCopyright = "Copyright © 2025-2027 by LoRd_MuldeR <mulder2@gmx.de>"
 OriginalFilename = "sponge256sum.exe"
 ProductName = "SpongeHash-AES256"
 

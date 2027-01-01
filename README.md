@@ -166,4 +166,4 @@ Additional resources you may find helpful:
 
 This software is released under the BSD Zero Clause (“0BSD”) License.
 
-Copyright (C) 2025-2026 by LoRd_MuldeR &lt;mulder2@gmx.de&gt;.
+Copyright (C) 2025-2027 by LoRd_MuldeR &lt;mulder2@gmx.de&gt;.

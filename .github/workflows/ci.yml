@@ -183,7 +183,7 @@ jobs:
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     container:
-      image: lordmulder/rust-xbuild:${{ vars.CI_RUST_XBUILD_VERS }}
+      image: lordmulder/rust-xbuild:${{ vars.CI_DOCKER_XBUILD }}
     steps:
       - run: git config --global --add safe.directory '*'
       - uses: actions/checkout@v7
