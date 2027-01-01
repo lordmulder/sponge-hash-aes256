@@ -288,7 +288,7 @@ jobs:
           path: ${{ github.workspace }}/.build/bsd-unix/out/target/*.tar.xz
 
   build-netbsd:
-    if: ${{ vars.CI_XBLD_INETBSD_URL != '' }}
+    if: ${{ vars.CI_XBLD_NETBSD_URL != '' }}
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     steps:
@@ -301,7 +301,7 @@ jobs:
           operating_system: netbsd
           version: '11.1'
           shell: bash
-          image_url: ${{ vars.CI_XBLD_INETBSD_URL }}
+          image_url: ${{ vars.CI_XBLD_NETBSD_URL }}
       - run: |
           git config --global --add safe.directory '*'
           . /opt/rust/cargo/env
@@ -313,6 +313,7 @@ jobs:
           path: ${{ github.workspace }}/.build/bsd-unix/out/target/*.tar.xz
 
   build-openbsd:
+    if: ${{ vars.CI_XBLD_OPENBSD_URL != '' }}
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     steps:
@@ -325,7 +326,7 @@ jobs:
           operating_system: openbsd
           version: '8.0'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-openbsd-builder/releases/download/v14/openbsd-8.0-x86-64.qcow2'
+          image_url: ${{ vars.CI_XBLD_OPENBSD_URL }}
       - run: |
           git config --global --add safe.directory '*'
           ( cd .build/bsd-unix && ./build-openbsd.sh )
@@ -336,6 +337,7 @@ jobs:
           path: ${{ github.workspace }}/.build/bsd-unix/out/target/*.tar.xz
 
   build-illumos:
+    if: ${{ vars.CI_XBLD_OMNIOS_URL != '' }}
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     steps:
@@ -348,7 +350,7 @@ jobs:
           operating_system: omnios
           version: 'r151060'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-omnios-builder/releases/download/v15/omnios-r151060-x86-64.qcow2'
+          image_url: ${{ vars.CI_XBLD_OMNIOS_URL }}
       - run: |
           git config --global --add safe.directory '*'
           . /opt/rust/cargo/env
@@ -360,6 +362,7 @@ jobs:
           path: ${{ github.workspace }}/.build/bsd-unix/out/target/*.tar.xz
 
   build-dragonfly:
+    if: ${{ vars.CI_XBLD_DRAGONFLY_URL != '' }}
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     steps:
@@ -372,7 +375,7 @@ jobs:
           operating_system: dragonflybsd
           version: '6.4.2'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-dragonflybsd-builder/releases/download/v2/dragonflybsd-6.4.2-x86-64.qcow2'
+          image_url: ${{ vars.CI_XBLD_DRAGONFLY_URL }}
       - run: |
           git config --global --add safe.directory '*'
           export PATH=/raven/bin:/raven/sbin:$PATH
@@ -384,6 +387,7 @@ jobs:
           path: ${{ github.workspace }}/.build/bsd-unix/out/target/*.tar.xz
 
   build-haikuos:
+    if: ${{ vars.CI_XBLD_HAIKUOS_URL != '' }}
     runs-on: ubuntu-latest
     needs: [test-linux, test-windows, test-macos]
     steps:
@@ -396,7 +400,7 @@ jobs:
           operating_system: haiku
           version: 'r1beta6'
           shell: bash
-          image_url: 'https://github.com/lordmulder/cross-platform-actions-haiku-builder/releases/download/v6/haiku-r1beta6-x86-64.qcow2'
+          image_url: ${{ vars.CI_XBLD_HAIKUOS_URL }}
       - run: |
           git config --global --add safe.directory '*'
           ( cd .build/bsd-unix && ./build-haiku.sh )
